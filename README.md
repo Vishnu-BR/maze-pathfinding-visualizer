@@ -1,5 +1,9 @@
 # Maze generation and pathfinding visualizer
 
+**Status — In progress**
+
+All five solvers found the exit on a maze generated with Prim’s algorithm using seed `maze-001` at 55% complexity. At the same settings, the Python backend raises an `IndexError` with Kruskal’s and binary tree generation. Maze generation still needs a fix for these cases.
+
 Generate a maze, watch a solver explore it, and compare how different algorithms reach the exit. The browser draws the search as it happens. **Backend View** shows the steps that the Python server takes to generate and solve the maze.
 
 ## Run locally
