@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maze Backend View</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="backend-shell">
+      <header class="backend-header">
+        <div>
+          <h1>Backend View</h1>
+          <p>Source code and runtime structure for the maze visualizer.</p>
+        </div>
+        <a class="nav-button" href="index.html">Back to Maze</a>
+      </header>
+
+      <section class="runtime-grid">
+        <article>
+          <span>Runtime</span>
+          <strong id="runtimeStatus">Loading</strong>
+        </article>
+        <article>
+          <span>Files</span>
+          <strong>HTML / CSS / JS</strong>
+        </article>
+        <article>
+          <span>Renderer</span>
+          <strong>Canvas 2D</strong>
+        </article>
+        <article>
+          <span>Updated</span>
+          <strong id="runtimeClock">--:--:--</strong>
+        </article>
+      </section>
+
+      <section class="code-layout">
+        <aside class="code-tabs" aria-label="Source files">
+          <button class="code-tab active" type="button" data-file="app.py">app.py</button>
+          <button class="code-tab" type="button" data-file="requirements.txt">requirements.txt</button>
+
+          <div class="runner-panel">
+            <span>Live Execution</span>
+            <button id="runGenerationTrace" type="button">Run Generator</button>
+            <button id="runSolverTrace" type="button">Run Solver</button>
+            <button id="stopTrace" type="button">Stop</button>
+          </div>
+        </aside>
+
+        <section class="code-viewer">
+          <div class="code-toolbar">
+            <strong id="activeFile">app.py</strong>
+            <span id="lineCount">0 lines</span>
+          </div>
+          <pre><code id="codeOutput">Loading source...</code></pre>
+        </section>
+      </section>
+
+      <section class="execution-log" aria-label="Live execution log">
+        <div class="code-toolbar">
+          <strong>Execution Log</strong>
+          <span id="traceStatus">Idle</span>
+        </div>
+        <ol id="traceLog"></ol>
+      </section>
+
+      <section class="execution-log" aria-label="Live code stream">
+        <div class="code-toolbar">
+          <strong>Live Code Stream</strong>
+          <span>Linear</span>
+        </div>
+        <div id="codeStream" class="code-stream"></div>
+      </section>
+    </main>
+
+    <script src="backend.js"></script>
+  </body>
+</html>

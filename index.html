@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maze</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="control-panel" aria-label="Maze controls">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <div>
+            <h1>Maze</h1>
+            <p id="statusText">Generate a maze to begin.</p>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Control sections">
+          <button class="tab-button active" type="button" data-tab="build">Build</button>
+          <button class="tab-button" type="button" data-tab="solve">Solve</button>
+          <button class="tab-button" type="button" data-tab="view">View</button>
+          <button class="tab-button" type="button" data-tab="stats">Stats</button>
+        </div>
+
+        <section class="tab-panel active" data-panel="build">
+          <label class="slider-row">
+            <span>Complexity</span>
+            <strong id="complexityValue">55%</strong>
+            <input id="complexitySlider" type="range" min="10" max="100" value="55" />
+          </label>
+
+          <label class="select-row">
+            <span>Seed</span>
+            <input id="seedInput" type="text" value="maze-001" spellcheck="false" />
+          </label>
+
+          <label class="select-row">
+            <span>Generation Algorithm</span>
+            <select id="algorithmSelect">
+              <option value="prim">Randomized Prim's</option>
+              <option value="backtracker">Recursive Backtracker</option>
+              <option value="kruskal">Randomized Kruskal</option>
+              <option value="binary-tree">Binary Tree</option>
+              <option value="sidewinder">Sidewinder</option>
+            </select>
+          </label>
+
+          <div class="button-row compact">
+            <button id="generateButton" type="button">Generate</button>
+            <button id="exportButton" type="button">Export PNG</button>
+            <a class="nav-button full" href="backend.html">Backend View</a>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="solve">
+          <label class="select-row">
+            <span>Solving Algorithm</span>
+            <select id="solverSelect">
+              <option value="bfs">Breadth-First Search</option>
+              <option value="dfs">Depth-First Search</option>
+              <option value="dijkstra">Dijkstra</option>
+              <option value="astar">A Star</option>
+              <option value="greedy">Greedy Best-First</option>
+            </select>
+            <small id="solverDescription">BFS expands evenly outward and guarantees the shortest path.</small>
+          </label>
+
+          <label class="slider-row">
+            <span>Animation Speed</span>
+            <strong id="speedValue">50%</strong>
+            <input id="speedSlider" type="range" min="10" max="100" value="50" />
+          </label>
+
+          <div class="button-row">
+            <button id="solveButton" type="button">Solve</button>
+            <button id="pauseButton" type="button">Pause</button>
+            <button id="stepButton" type="button">Step</button>
+            <button id="resetButton" type="button">Reset</button>
+          </div>
+
+          <div class="progress-wrap" aria-label="Solver progress">
+            <span>Solver Progress</span>
+            <progress id="solverProgress" value="0" max="100"></progress>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="view">
+          <div class="toggle-grid" aria-label="Solver visualization options">
+            <label><input id="frontierToggle" type="checkbox" checked /> Frontier</label>
+            <label><input id="currentToggle" type="checkbox" checked /> Current</label>
+            <label><input id="arrowsToggle" type="checkbox" checked /> Arrows</label>
+            <label><input id="heatmapToggle" type="checkbox" /> Heatmap</label>
+            <label><input id="heuristicToggle" type="checkbox" /> Heuristic</label>
+            <label><input id="compareOverlayToggle" type="checkbox" /> Compare Overlay</label>
+          </div>
+
+          <div class="legend" aria-label="Maze legend">
+            <span><i class="swatch wall"></i>Wall</span>
+            <span><i class="swatch floor"></i>Corridor</span>
+            <span><i class="swatch start"></i>Start</span>
+            <span><i class="swatch exit"></i>Exit</span>
+            <span><i class="swatch explored"></i>Explored</span>
+            <span><i class="swatch path"></i>Path</span>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="stats">
+          <div class="metrics" aria-label="Maze statistics">
+            <div>
+              <span>Size</span>
+              <strong id="sizeMetric">31 x 31</strong>
+            </div>
+            <div>
+              <span>Cells</span>
+              <strong id="cellMetric">0</strong>
+            </div>
+            <div>
+              <span>Algorithm</span>
+              <strong id="algorithmMetric">Prim's</strong>
+            </div>
+            <div>
+              <span>Path</span>
+              <strong id="pathMetric">-</strong>
+            </div>
+            <div>
+              <span>Solver</span>
+              <strong id="solverMetric">BFS</strong>
+            </div>
+            <div>
+              <span>Explored</span>
+              <strong id="exploredMetric">-</strong>
+            </div>
+            <div>
+              <span>Solve Time</span>
+              <strong id="timeMetric">-</strong>
+            </div>
+          </div>
+
+          <div class="button-row compact">
+            <button id="compareButton" type="button">Compare Solvers</button>
+          </div>
+
+          <div class="compare-panel" aria-label="Solver comparison">
+            <span>Solver Comparison</span>
+            <table>
+              <thead>
+                <tr>
+                  <th>Solver</th>
+                  <th>Explored</th>
+                  <th>Path</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody id="compareBody">
+                <tr>
+                  <td colspan="4">Run Compare</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </aside>
+
+      <section class="stage" aria-label="Maze display">
+        <canvas id="mazeCanvas" width="900" height="900"></canvas>
+      </section>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>
