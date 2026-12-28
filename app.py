@@ -80,13 +80,11 @@ def floor_cells(grid: list[list[int]]) -> list[dict[str, int]]:
 def plain_bfs_distances(grid: list[list[int]], start: dict[str, int]) -> dict[str, int]:
     queue = deque([start])
     distances = {cell_key(start): 0}
-    dirs = [(-1, 0), (1, 0), (0, -1), (0, 1)]
     while queue:
         cell = queue.popleft()
         base = distances[cell_key(cell)]
-        for dr, dc in dirs:
-            nxt = {"r": cell["r"] + dr, "c": cell["c"] + dc}
-            if grid[nxt["r"]][nxt["c"]] != FLOOR or cell_key(nxt) in distances:
+        for nxt in walkable_neighbors(grid, cell):
+            if cell_key(nxt) in distances:
                 continue
             distances[cell_key(nxt)] = base + 1
             queue.append(nxt)
